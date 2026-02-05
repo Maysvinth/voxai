@@ -1,0 +1,15 @@
+{
+  "name": "VoxAI - Voice Conversational Assistant",
+  "description": "A high-performance voice-first AI assistant powered by Gemini 2.5 Native Audio, featuring real-time speech-to-speech interaction, transcriptions, and a modern responsive interface.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "instructions": {
+    "deployment": [
+      "1. Push this code to a new GitHub repository.",
+      "2. Connect the repository to Vercel or Netlify.",
+      "3. Important: Add an environment variable named 'API_KEY' with your Google AI Studio API key.",
+      "4. The app will automatically build and deploy. Ensure you visit via HTTPS for microphone access."
+    ]
+  }
+}
