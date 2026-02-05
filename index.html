@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vox AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0e0e0e;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      padding: 15px;
+      background: #111;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-bottom: 1px solid #333;
+    }
+
+    #chat {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .msg {
+      margin-bottom: 10px;
+    }
+
+    .user {
+      color: #4fc3f7;
+    }
+
+    .ai {
+      color: #81c784;
+    }
+
+    footer {
+      padding: 10px;
+      border-top: 1px solid #333;
+      display: flex;
+      gap: 8px;
+      background: #111;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      background: #222;
+      color: white;
+      border: none;
+      outline: none;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 14px;
+      background: #4fc3f7;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #29b6f6;
+    }
+  </style>
+</head>
+
+<body>
+  <header>Vox AI</header>
+
+  <div id="chat"></div>
+
+  <footer>
+    <input id="textInput" placeholder="Type or speak..." />
+    <button onclick="sendText()">Send</button>
+    <button onclick="startVoice()">🎤</button>
+  </footer>
+
+  <script>
+    const chat = document.getElementById("chat");
+
+    function addMessage(sender, text, cls) {
+      const div = document.createElement("div");
+      div.className = "msg " + cls;
+      div.innerHTML = "<b>" + sender + ":</b> " + text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function sendText() {
+      const input = document.getElementById("textInput");
+      if (!input.value) return;
+
+      addMessage("You", input.value, "user");
+      speak("This is a placeholder AI response.");
+      addMessage("Vox AI", "This is a placeholder AI response.", "ai");
+
+      input.value = "";
+    }
+
+    function startVoice() {
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        alert("Speech recognition not supported in this browser.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+
+      recognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
+        addMessage("You", text, "user");
+        speak("I heard you say " + text);
+        addMessage("Vox AI", "I heard you say " + text, "ai");
+      };
+
+      recognition.start();
+    }
+
+    function speak(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      speechSynthesis.speak(utter);
+    }
+  </script>
+</body>
+</html>
